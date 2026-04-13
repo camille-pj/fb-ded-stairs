@@ -1,0 +1,377 @@
+\newpage
+\section{Loading Criteria}
+\label{sec:loading-criteria}
+
+\begin{justify}
+All the loads applied to the \projectname{} structural model are based on the reference architectural and structural drawings and on the provisions of NSCP 2015 for occupancy, wind, and seismic effects. The load definitions used in the analysis are presented in the subsections below.
+\end{justify}
+
+\subsection{Dead Load}
+\label{subsec:dead-load}
+
+\begin{justify}
+The dead loads correspond to the combined weight of the permanent components of the temporary stair frame. Table~\ref{tab:material-densities} presents the material densities used as the basis for the self-weight of the structural members, taken from NSCP 2015.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Material Densities}
+\label{tab:material-densities}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l c l}
+\hline
+\textbf{Material} & \textbf{Density (kN/m$^3$)} & \textbf{Reference} \\
+\hline
+Concrete weight  & 23.60 & NSCP 2015 \\
+Structural Steel & 77.00 & NSCP 2015 \\
+Soil weight      & 18.00 & Assumed   \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{justify}
+Table~\ref{tab:self-weight-loads} provides the self-weight dead loads applied to the structural members of the stair system for tread finishes, gratings, railings, and similar secondary components.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Self-Weight Loads}
+\label{tab:self-weight-loads}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c l}
+\hline
+\textbf{Component} & \textbf{Load (kPa)} & \textbf{Reference} \\
+\hline
+Checker Plate Tread (6~mm)       & 0.50 & Manufacturer \\
+Steel Grating Landing            & 0.45 & Manufacturer \\
+Handrails and Toe Plate          & 0.25 & Assumed \\
+Paint / Protective Coating       & 0.05 & Assumed \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Superimposed Dead Load Mapping}
+\label{subsubsec:sdl-mapping}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} stair — superimposed dead load map}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} stair — superimposed dead load map}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{Superimposed Dead Load Maps}
+    \label{fig:sdl-maps}
+\end{figure}
+
+\subsection{Live Load}
+\label{subsec:live-load}
+
+\begin{justify}
+The live loads adopted for the design are based on the minimum design loads for stair occupancies from NSCP 2015. These are treated as on-plan uniform area loads for the stair flights and landings. The applied live loads are listed in Table~\ref{tab:live-loads}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Floor Live Loads}
+\label{tab:live-loads}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c l}
+\hline
+\textbf{Occupancy} & \textbf{Load (kPa)} & \textbf{Reference} \\
+\hline
+Stair Tread / Landing (Construction) & 4.80 & NSCP 2015 Table 205-1 \\
+Handrail Horizontal Point Load       & 0.73~kN & NSCP 2015 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Live Load Mapping}
+\label{subsubsec:live-load-mapping}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} stair — live load map}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} stair — live load map}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{Live Load Maps}
+    \label{fig:live-load-maps}
+\end{figure}
+
+\subsection{Seismic Load}
+\label{subsec:seismic-load}
+
+\begin{justify}
+The earthquake loads for the temporary stair frames are computed using the code-based design procedure of NSCP 2015. The static seismic load parameters for both sites are summarised in Table~\ref{tab:seismic-parameters}. Both the \sitea{} and \siteb{} sites are located within Seismic Zone~4 of Metro Manila and are within close proximity to the West Valley Fault System, which is the nearest known active fault.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Static Seismic Load Parameters}
+\label{tab:seismic-parameters}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c l}
+\hline
+\textbf{Description} & \textbf{Value} & \textbf{Reference/Remarks} \\
+\hline
+Distance to nearest known active fault & See Figure~\ref{fig:fault-distance} & HazardHunterPH \\
+Seismic Importance Factor, $I$          & 1.00  & Table 208-1 of NSCP 2015 \\
+Soil Site Class                         & $S_D$ & Assumed (typical urban Metro Manila) \\
+Seismic Zone Factor, $Z$                & 0.40  & Zone 4 \\
+Seismic Source Type                     & A     & Table 208-3 of NSCP 2015 \\
+Near-Source Factor, $N_a$               & 1.000 & Table 208-4 of NSCP 2015 \\
+Near-Source Factor, $N_v$               & 1.200 & Table 208-5 of NSCP 2015 \\
+Seismic Coefficient, $C_a$              & 0.44 $N_a$ & Table 208-6 of NSCP 2015 \\
+Seismic Coefficient, $C_v$              & 0.64 $N_v$ & Table 208-7 of NSCP 2015 \\
+Response Modification Factor, $R$       & 4.50  & Table 208-11B of NSCP 2015 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} site — distance to nearest active fault}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} site — distance to nearest active fault}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{Distance of the Project Sites from the Nearest Active Fault (HazardHunterPH)}
+    \label{fig:fault-distance}
+\end{figure}
+
+\subsubsection{Dynamic Case}
+\label{subsubsec:dynamic-case}
+
+\begin{justify}
+A Design Level Response Spectrum is used for the seismic forces evaluation of the dynamic case. The design level earthquake has an approximate return period of 475 years (10\% probability of exceedance in 50 years), as shown in Figure~\ref{fig:response-spectrum}.
+\end{justify}
+
+\begin{figure}[H]
+    \centering
+    \fbplaceholder[0.72\textwidth]{Design Level Response Spectrum for the \sitea{} and \siteb{} sites}
+    \caption{Design Level Response Spectrum}
+    \label{fig:response-spectrum}
+\end{figure}
+
+\subsection{Wind Load}
+\label{subsec:wind-load}
+
+\begin{justify}
+The wind loads acting on the temporary stair frames are determined in accordance with NSCP 2015 Section~207. The wind load parameters applied to both sites are summarised in Table~\ref{tab:wind-parameters}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Wind Load Parameters}
+\label{tab:wind-parameters}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c l}
+\hline
+\textbf{Description} & \textbf{Value} & \textbf{Reference} \\
+\hline
+Design Wind Speed, $V$              & 260~kph (72.2~m/s) & Figure 207A.5-1A, NSCP 2015 \\
+Occupancy Category                  & IV                 & Section 207A.6, NSCP 2015 \\
+Directionality Factor, $k_d$        & 0.85               & Section 207A.8, NSCP 2015 \\
+Exposure Category                   & B                  & Section 207A.9, NSCP 2015 \\
+Terrain Exposure Coefficient, $k_{zt}$ & 1.00            & Section 207A.9.2, NSCP 2015 \\
+Gust Factor, $G$                    & 0.85               & Section 207A.10, NSCP 2015 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \fbplaceholder[0.72\textwidth]{Wind map of the site locations (\sitea{} and \siteb{})}
+    \caption{Wind Map of the Site Locations}
+    \label{fig:wind-map}
+\end{figure}
+
+\subsubsection{Exposure Category}
+\label{subsubsec:exposure-category}
+
+\begin{justify}
+The 8~Cardinal Wind Map shown in Figure~\ref{fig:cardinal-wind-map} is the basis for the classification of the exposure category. Both the \sitea{} and \siteb{} sites are classified as Exposure~B (urban and suburban terrain with numerous closely spaced obstructions).
+\end{justify}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} site — 8 Cardinal Wind Map}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} site — 8 Cardinal Wind Map}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{8 Cardinal Wind Map of the \sitea{} and \siteb{} Sites}
+    \label{fig:cardinal-wind-map}
+\end{figure}
+
+\subsubsection{Topographic Profile}
+\label{subsubsec:topographic-profile}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{N--S topographic elevation at the site}
+        \caption{N--S Topographic Elevation}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{W--E topographic elevation at the site}
+        \caption{W--E Topographic Elevation}
+    \end{subfigure}
+    \caption{Topographic Profiles of the \sitea{} and \siteb{} Sites}
+    \label{fig:topographic-profile}
+\end{figure}
+
+\subsection{Load Case}
+\label{subsec:load-case}
+
+\subsubsection{Static}
+\label{subsubsec:static-load-case}
+
+\begin{justify}
+The static load cases applied in the structural analysis of the \projectname{} conform to NSCP 2015 and are summarised in Table~\ref{tab:static-load-case}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Static Load Case}
+\label{tab:static-load-case}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X c}
+\hline
+\textbf{Load Description} & \textbf{\softwarename{} Designation} & \textbf{Load Case Type} & \textbf{Self-weight Factor} \\
+\hline
+Dead Load                       & DL   & Dead Load (D)         & 1.0 \\
+Superimposed Dead Load          & SDL  & Dead Load (D)         & 0.0 \\
+Live Load                       & LL   & Live Load (L)         & 0.0 \\
+Wind Load                       & WL   & Wind (W)              & 0.0 \\
+Earthquake load along X         & EX   & Earthquake (E)        & 0.0 \\
+Earthquake load along X~+       & EX+  & Earthquake (E)        & 0.0 \\
+Earthquake load along X~$-$     & EX-  & Earthquake (E)        & 0.0 \\
+Earthquake load along Y         & EY   & Earthquake (E)        & 0.0 \\
+Earthquake load along Y~+       & EY+  & Earthquake (E)        & 0.0 \\
+Earthquake load along Y~$-$     & EY-  & Earthquake (E)        & 0.0 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Dynamic}
+\label{subsubsec:dynamic-load-case}
+
+\begin{justify}
+The dynamic load cases applied in the structural analysis of the \projectname{} are summarised in Table~\ref{tab:dynamic-load-case}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Dynamic Load Case}
+\label{tab:dynamic-load-case}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c >{\raggedright\arraybackslash}X c}
+\hline
+\textbf{Load Description} & \textbf{\softwarename{} Designation} & \textbf{Load Case Type} & \textbf{Self-weight Factor} \\
+\hline
+Response Spectra (Major)       & RM & Response Spectrum & 0.0 \\
+Response Spectra (Orthogonal)  & RO & Response Spectrum & 0.0 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Load Combination}
+\label{subsec:load-combination}
+
+\begin{justify}
+The load combinations used for design are taken from NSCP 2015 (7th Edition). Both ultimate and service load combinations are considered.
+\end{justify}
+
+\subsubsection{Ultimate Load Combinations}
+\label{subsubsec:ultimate-load-combinations}
+
+\begin{justify}
+The structure is designed using Strength Design / Load and Resistance Factor Design in reference to NSCP 2015 Section~203.3.1, which shall resist the critical effects on the structure:
+\end{justify}
+
+\begin{align}
+    & 1.4D                              && (\text{Equation 203-1}) \\
+    & 1.2D + 1.6L \pm 0.5 L_r           && (\text{Equation 203-2}) \\
+    & 1.2D + 1.0L \pm 1.0W              && (\text{Equation 203-4}) \\
+    & 1.2D + 1.0L \pm 1.0E              && (\text{Equation 203-5})
+\end{align}
+
+\subsubsection{Service Load Combinations}
+\label{subsubsec:service-load-combinations}
+
+\begin{justify}
+The structure is also checked using Allowable Stress / Allowable Strength Design in reference to NSCP 2015 Section~203.3.2:
+\end{justify}
+
+\begin{align}
+    & D                                                && (\text{Equation 203-8}) \\
+    & D + \left( 0.6W \;\; \text{or} \;\; \frac{E}{1.4} \right) && (\text{Equation 203-12})
+\end{align}
+
+\begin{justify}
+where: \\
+$D$ -- Dead Load \\
+$L$ -- Live Load \\
+$W$ -- Wind Load \\
+$E$ -- Seismic Load combining horizontal ($E_h$) and vertical ($E_v$) components, given by:
+\end{justify}
+
+\begin{equation}
+    E = \rho E_h + E_v \quad (\text{NSCP 2015 Eqn.\ 208-18})
+\end{equation}
+
+\begin{justify}
+where $\rho$ is the reliability/redundancy factor, taken as $\rho = 1.0$ for the temporary stair frames.
+\end{justify}
+
+\subsubsection{Vertical Seismic Forces}
+\label{subsubsec:vertical-seismic-forces}
+
+\begin{justify}
+In Seismic Zone~4, the design of horizontal cantilever elements shall account for a net upward seismic force, determined as follows:
+\end{justify}
+
+\begin{equation}
+    q_E = 0.7 \cdot C_a \cdot I \cdot \text{Unit weight} \cdot \text{Member Area} \quad (\text{Section 208.6.6, NSCP 2015})
+\end{equation}

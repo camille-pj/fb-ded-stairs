@@ -1,0 +1,432 @@
+% FONT SIZE reference
+% https://www.overleaf.com/learn/latex/Font_sizes%2C_families%2C_and_styles 
+
+\documentclass{article}
+% \usepackage[T1]{fontenc}
+% \usepackage{mathptmx}
+
+\usepackage[table,dvipsnames]{xcolor} % Font Color
+%https://www.overleaf.com/learn/latex/Using_colours_in_LaTeX
+\usepackage[sfdefault]{roboto} %Using font stype
+\usepackage[document]{ragged2e} %justification
+\usepackage{amsmath}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{enumitem} % For custom enumerate labels
+\usepackage{titlesec}
+\usepackage{fontawesome} % For icons like \faPhone
+\usepackage{fancyhdr} % header and footer
+\usepackage{lastpage} % for "Page X of Y" in the footer
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{pdfpages}
+\usepackage{multirow} %multirow
+\usepackage{tabularx} %table
+\usepackage{subcaption}
+\usepackage{float}    % in preamble, for [H]
+\usepackage{changepage}
+\pagestyle{fancy}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+\usepackage{siunitx}
+\usepackage{makecell}
+\usepackage{xspace}
+\usepackage[round,authoryear]{natbib} % bibliography (BibTeX backend)
+% --- TOC fixes for deep levels + wrapping ---
+\usepackage{tocloft}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Register subsubsubsection and subsubsubsubsection in TOC
+\makeatletter
+\def\toclevel@subsubsubsection{4}
+\newcommand*\l@subsubsubsection{\@dottedtocline{4}{7.0em}{4.5em}}
+\def\toclevel@subsubsubsubsection{5}
+\newcommand*\l@subsubsubsubsection{\@dottedtocline{5}{9.0em}{5.5em}}
+\makeatother
+
+% Allow wrapping (prevents titles from sticking together)
+\setlength{\cftbeforesecskip}{2pt}
+\setlength{\cftbeforesubsecskip}{1pt}
+\setlength{\cftbeforesubsubsecskip}{1pt}
+
+% Increase number width so alignment stays clean
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.4em}
+\setlength{\cftsubsubsecnumwidth}{4.2em}
+
+% Indents for readability
+\setlength{\cftsubsecindent}{2.0em}
+\setlength{\cftsubsubsecindent}{3.6em}
+
+% \definecolor{fbblue}{RGB}{17,70,120}
+
+\usepackage{titlesec}
+
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+
+\titleformat{\subsubsubsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsubsubsection}{1em}{}
+
+\titlespacing*{\subsubsubsection}
+{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Register one additional deeper level: subsubsubsubsection (5-deep)
+\titleclass{\subsubsubsubsection}{straight}[\subsubsubsection]
+
+\newcounter{subsubsubsubsection}[subsubsubsection]
+\renewcommand\thesubsubsubsubsection{\thesubsubsubsection.\arabic{subsubsubsubsection}}
+
+\titleformat{\subsubsubsubsection}
+  {\normalfont\normalsize\bfseries\itshape}
+  {\thesubsubsubsubsection}{1em}{}
+
+\titlespacing*{\subsubsubsubsection}
+{0pt}{2.75ex plus 1ex minus .2ex}{1.25ex plus .2ex}
+
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
+
+
+
+% \usepackage{draftwatermark}
+
+% % Annotation of Notations
+% \usepackage{nomencl}
+% % --- Watermark (slanted ADVANCE COPY) ---
+% \usepackage{draftwatermark}
+% \SetWatermarkText{\textsf{ADVANCE COPY}}
+% \SetWatermarkScale{0.6}        % size (try 2.5–3.5)
+% \SetWatermarkAngle{45}         % slant
+% \SetWatermarkColor[gray]{0.85} % 0=black, 1=white
+% % ---------------------------------------
+
+
+% \makenomenclature
+
+
+\input{variables}
+
+% --- Placeholder figure command ------------------------------
+% Usage: \fbplaceholder[width]{caption text shown inside the box}
+% Draws a dashed TikZ box the size of a figure, labelled with the
+% supplied caption. Intended as a drop-in replacement for
+% \includegraphics while the real artwork is being prepared.
+\newcommand{\fbplaceholder}[2][0.7\textwidth]{%
+  \begin{tikzpicture}
+    \node[draw,dashed,thick,gray!55,
+          minimum width=#1,minimum height=0.42\textwidth,
+          align=center,text width=\dimexpr #1-2em\relax,
+          inner sep=1em,rounded corners=2pt]
+      {\itshape\color{gray!75}\large Placeholder figure\\[2pt]
+       \normalsize #2\\[4pt]
+       \scriptsize\color{gray!55}(to be replaced in a future revision)};
+  \end{tikzpicture}%
+}
+% -------------------------------------------------------------
+
+
+
+% --- Header and footer ---
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancyhf{} % clear all fields
+
+\fancyhead[L]{%
+  {\sffamily\textbf{APEC Structural Calculation Report}}%
+}
+\fancyhead[R]{%
+  {\sffamily\footnotesize\color{gray!60}\projectname}%
+}
+
+\fancyfoot[C]{%
+  \color{ForestGreen}%
+  \footnotesize%
+  \textbf{ALBERT PAMONAG ENGINEERING CONSULTANCY}\\[1pt]
+  Unit 510, 5th Floor, EEC Building, Bayani Road, Western Bicutan, Taguig City\\[1pt]
+  \faPhone\ +63.917.899.6340 \quad
+  \faEnvelope\ albert@apeconsultancy.net \quad
+  \faGlobe\ www.apeconsultancy.net\\[1pt]
+  {\scriptsize\color{gray!70}Page \thepage\ of \pageref{LastPage}}%
+}
+
+\begin{document}
+
+
+% \setmainfont{Arial}
+\pagenumbering{roman}
+\begin{titlepage}
+
+   \begin{center}
+       \vspace*{1cm}
+       \Huge
+         \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{figure/apec_logo.jpg}
+        \end{figure}
+        \vspace{1.5cm}
+        \textbf{Structural Report of \projectname} \\
+        % \small{Revision 004}
+        
+        \vspace{1.0cm}
+        \large
+        \subproject
+        
+
+\textit{\projectaddress}\\
+% {\today}
+\end{center}
+\rowcolors{2}{gray!15}{white}
+% \begin{table}[h!]
+% \centering
+% \small
+% \setlength{\tabcolsep}{4pt}
+% \renewcommand{\arraystretch}{1.15}
+
+% \rowcolors{2}{gray!15}{white}
+% \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{0.9cm}
+% |>{\centering\arraybackslash}p{2.6cm}
+% |>{\centering\arraybackslash}p{2.6cm}
+% |>{\centering\arraybackslash}p{2.6cm}
+% |>{\raggedright\arraybackslash}X|}
+% \hline
+% \rowcolor{gray!30}
+% \textbf{Rev} & \textbf{Date} & \textbf{Prepared By} & \textbf{Approved By} & \textbf{Remarks} \\
+% \hline
+% 0 & 18 Feb.\ 2026 & CTP & ACP & For reference only \\
+% 1 & 6 Mar.\ 2026 & CTP & ACP & For initial report only \\
+% 2 & 10 Mar.\ 2026 & CTP & ACP & \\
+% 3 & 16 Mar.\ 2026 & CTP & ACP & Final Report for Checking\\
+% 4 & 27 Mar.\ 2026 & CTP & ACP & Revised Final Report for Checking \\
+% 5 & 1 Apr.\ 2026 & CTP & ACP & Revised Final Report for Revised Structural Configuration \\
+% \hline
+% \end{tabularx}
+% \end{table}
+
+
+\vfill
+\large{Document Reference No.: 2026-APEC-MMPBSIP-DED-STAIRS-001}
+\vfill
+
+
+\vfill
+\begin{flushleft}
+% Prepared by:\\[0.5cm]
+\textbf{Albert C. Pamonag}\\
+Reg No. 0120024\\
+ASEP No. 2019-00657\\
+TIN No. 408 795 693\\
+PTR No. NE 10394476\\
+Issued On: Jan 06, 2026\\
+Issued At: Sta. Rosa, N.E.
+\end{flushleft}
+
+\vfill
+\begin{flushleft}
+Prepared for:\\[0.5cm]
+
+\textbf{\projectcompany } - Project Management Team\\
+Client \\
+\end{flushleft}
+
+\end{titlepage}
+
+% --- Sign-off / revision record page (APEC roles) ---
+\newpage
+\thispagestyle{fancy}
+
+\begin{center}
+{\Large\textbf{Document Revision and Sign-off Record}}\\[0.4cm]
+{\small APEC DED Temporary Stairs — Guadalupe and Mandaluyong}\\[1.2cm]
+\end{center}
+
+\noindent
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{6pt}
+\rowcolors{2}{gray!10}{white}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.1cm}
+|>{\centering\arraybackslash}p{2.2cm}
+|>{\centering\arraybackslash}p{3.0cm}
+|>{\centering\arraybackslash}X
+|>{\centering\arraybackslash}X
+|>{\centering\arraybackslash}X|}
+\hline
+\rowcolor{gray!30}
+\textbf{Rev.} & \textbf{Date} & \textbf{Amendment}
+& \textbf{Prepared by}
+& \textbf{Reviewed by}
+& \textbf{Approved by} \\
+\cline{4-6}
+\rowcolor{gray!30}
+ &  &
+& \footnotesize Junior Structural Engineer
+& \footnotesize Senior Structural Engineer
+& \footnotesize Principal Structural Engineer \\
+\hline
+0.0 & \monthyear & Issued for Review
+& Camille Pajarillaga
+& Cheasmin Abesamis
+& Albert C. Pamonag \\
+\hline
+\end{tabularx}
+
+\vspace{0.8cm}
+
+% \noindent
+% \begin{minipage}{\textwidth}
+% \small
+% \textbf{Notes.}
+% \begin{itemize}\itemsep2pt
+%     \item This sign-off page records the APEC roles for the preparation, review, and approval of the present independent check.
+%     \item \textbf{Camille Pajarillaga} — Junior Structural Engineer, APEC (preparer).
+%     \item \textbf{Albert C. Pamonag} — Principal Structural Engineer, APEC (approver).
+%     \item The findings and recommendations in this report are issued for First Balfour's review and use; the final decision on adoption, modification, or rejection of any recommendation rests solely with First Balfour, Inc., as detailed in the Executive Summary and the Closing Note.
+% \end{itemize}
+% \end{minipage}
+
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+
+% \multirow{2.0}*{Footing Width (m)}
+% \listofmyequations
+% \newpage
+% \begin{table}[!h]
+% \begin{center}
+% \begin{tabular}{l c l} 
+% \hline
+% Date ref. & Revision & Description  \\
+% \hline
+% November 15, 2024 & 000 & First Submission  \\
+% % March 25, 2024 & 001 & Revison on Revised Geotechical Report \& DRS 2333-R-SE-U-060-24-DRS \\
+% % April 13, 2024 & 002 & Revison on Revised Geotechical Report \& DRS 2333-R-SE-U-060-24-DRS Rev 2  \\
+% % May 4, 2024 & 003 & Revison on Revised Geotechical Report \& DRS 2333-R-SE-U-060-24-DRS Rev 3  \\
+% % May 27, 2024 & 004 & Revison on Revised Geotechical Report \& DRS 2333-R-SE-U-060-24-DRS Rev 4  \\
+% % \multirow{2.0}*{Sept. 27, 2023}  & \multirow{2.0}*{002} & Document Review \& Comment Sheet Compliance ref. 2218-07-SE-R-011\\  
+% % &  & Document Review \& Comment Sheet Compliance ref. 2018-07-SE-SY-001 and 002\\
+% % Sept. 27, 2023 &  003 & Document Review \& Comment Sheet Compliance ref. 2218-07-SE-R-011\\
+% \hline
+% \end{tabular}
+% % \caption{\label{table-revision-log}Revision Log}
+% \end{center}
+% \end{table}
+% % \newpage
+% % \input{chapter/letter}
+
+
+\newpage
+\pagenumbering{arabic}
+\input{chapter/introduction}
+\input{chapter/material_properties}
+\input{chapter/loading_criteria}
+\input{chapter/geotechnical_considerations}
+\input{chapter/structural_model}
+\input{chapter/results}
+\input{chapter/summary_recommendations}
+
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+% \newpage
+% \appendix
+% \section{Steel Results}
+% \label{appendix_steel_results}
+% \includepdf[pages=-]{attachment/bess-steel-summary}
+
+
+% \section{PC2 Detail Report}
+% \label{appendix_pc2}
+% \includepdf[pages=-]{attachment/pc2/pc2_column.pdf}
+% \includepdf[pages=-]{attachment/pc2/pc2_flexure_cap.pdf}
+% \includepdf[pages=-]{attachment/pc2/pc2_shear_cap.pdf}
+
+% \section{PC3 Detail Report}
+% \label{appendix_pc3}
+% \includepdf[pages=-]{attachment/pc3/pc3_beam.pdf}
+% \includepdf[pages=-]{attachment/pc3/pc3_column.pdf}
+% \includepdf[pages=-]{attachment/pc3/pc3_flexure.pdf}
+% \includepdf[pages=-]{attachment/pc3/pc3_shear.pdf}
+% % \includepdf[pages=-]{attachment/pc3/pc3_shear.pdf}
+
+% \section{D2SES Steel Structure Reference}
+% \label{D2SES-inf0}
+% \includepdf[pages=-]{attachment/layout-D2SES}
+% \includepdf[pages=-]{attachment/Weight-D2SES}
+
+% \section{CVT and SA Steel Structure Reference}
+% \label{D2SES-inf0}
+% \includepdf[pages=-]{attachment/layout-CVT-SA}
+% \includepdf[pages=-]{attachment/Weight-CVT}
+% \includepdf[pages=-]{attachment/Weight-SA}
+% \end{document}
+
+
+% \newpage
+% \appendix
+% \thispagestyle{empty}
+%     \centering
+%     \vspace*{\fill}
+%     \textbf{\Huge Appendix: \newline \vspace{1cm}  Midas Civil Structural Members Report}
+%     \vspace*{\fill}
+% \includepdf[
+%   pages=-,
+%   nup=2x2,
+%   frame=false,
+%   landscape=false,
+%   fitpaper=true,
+%   pagecommand=\thispagestyle{empty},
+%   delta=5mm 5mm
+% ]{attachment/manda mgt.pdf}
+
+
+% \newpage
+% \appendix
+% \thispagestyle{empty}
+%     \centering
+%     \vspace*{\fill}
+%     \textbf{\Huge Appendix: \newline \vspace{1cm}  IDEA StatiCa Connections Report}
+%     \vspace*{\fill}
+% \includepdf[
+%   pages=-,
+%   nup=2x2,
+%   frame=false,
+%   landscape=false,
+%   fitpaper=true,
+%   pagecommand=\thispagestyle{empty},
+%   delta=5mm 5mm
+% ]{attachment/manda connections.pdf}
+
+
+% \newpage
+% \appendix
+% \thispagestyle{empty}
+% \centering
+% \vspace*{\fill}
+% \textbf{\Huge Appendix: \newline \vspace{1cm} Bearing Pad Calculation}
+% \vspace*{\fill}
+
+
+
+% \includepdf[
+%   pages=-,
+%   nup=2x2,
+%   frame=false,
+%   landscape=false,
+%   fitpaper=true,
+%   pagecommand=\thispagestyle{empty},
+%   delta=5mm 5mm
+% ]{attachment/manda bear_merged.pdf}
+\end{document}
+
+

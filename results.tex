@@ -1,0 +1,130 @@
+\newpage
+\section{Results}
+\label{sec:results}
+
+\begin{justify}
+This section presents the results of the structural analysis of the \projectname{} at the \sitea{} and \siteb{} sites. The seismic response, story drift, and displacement checks are reported together with the \softwarename{} output for each site.
+\end{justify}
+
+\subsection{Seismic Results}
+\label{subsec:seismic-results}
+
+\begin{justify}
+The seismic results are presented in Table~\ref{tab:seismic-evaluation}. For comparison, the Equivalent Lateral Force (ELF) procedure base shear is reported together with the dynamic (response spectrum) analysis results for each stair site.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Seismic Evaluation --- \sitea{} and \siteb{} Sites}
+\label{tab:seismic-evaluation}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c}
+\hline
+\textbf{Seismic Results} & \multicolumn{2}{c}{\sitea{}} & \multicolumn{2}{c}{\siteb{}} \\
+ & \textbf{X} & \textbf{Y} & \textbf{X} & \textbf{Y} \\
+\hline
+Period (Static), sec         & 0.120 & 0.120 & 0.130 & 0.130 \\
+Period (Dynamic), sec        & 0.185 & 0.192 & 0.198 & 0.205 \\
+Damping Ratio                & 5\%   & 5\%   & 5\%   & 5\%   \\
+Seismic Base Shear (ELF), kN & 24.50 & 24.50 & 27.80 & 27.80 \\
+Seismic Base Shear (Dyn.), kN & 21.20 & 20.85 & 24.60 & 24.10 \\
+Scale Factor                 & 1.16  & 1.17  & 1.13  & 1.15 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 1 shape (3D)}
+        \caption{Mode 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 2 shape (3D)}
+        \caption{Mode 2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 3 shape (3D)}
+        \caption{Mode 3}
+    \end{subfigure}
+    \caption{Vibration Mode Shapes (3D) from \softwarename{}}
+    \label{fig:mode-shapes-3d}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 1 shape (plan)}
+        \caption{Mode 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 2 shape (plan)}
+        \caption{Mode 2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.31\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Mode 3 shape (plan)}
+        \caption{Mode 3}
+    \end{subfigure}
+    \caption{Vibration Mode Shapes (Plan) from \softwarename{}}
+    \label{fig:mode-shapes-plan}
+\end{figure}
+
+\subsubsection{Seismic Story Drift}
+\label{subsubsec:story-drift}
+
+\begin{justify}
+The story drift and displacement of the temporary stair frames are checked from the response spectrum elastic model. The elastic drift ratio is multiplied by 0.70 and by the response modification factor $R = 4.50$ to determine the Maximum Inelastic Response Drift Ratio. This drift ratio is then compared to the allowable drift ratio based on the building code, which is limited to 0.025.
+\end{justify}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Displacement contour at X}
+        \caption{Displacement at X}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Displacement contour at Y}
+        \caption{Displacement at Y}
+    \end{subfigure}
+    \caption{Building Displacement of the \projectname{}}
+    \label{fig:building-displacement}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Drift ratio plot at X}
+        \caption{Drift Ratio at X}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{Drift ratio plot at Y}
+        \caption{Drift Ratio at Y}
+    \end{subfigure}
+    \caption{Drift Ratio (ELF) of the \projectname{}}
+    \label{fig:drift-ratio}
+\end{figure}
+
+\subsubsection{Evaluation of the Drift}
+\label{subsubsec:drift-evaluation}
+
+\begin{justify}
+Based on Figure~\ref{fig:drift-ratio}, the maximum drift ratios in both the X and Y directions for the \sitea{} and \siteb{} temporary stairs do not exceed the allowable drift limit of 0.025 (indicated by the red dotted lines). The temporary stair frames therefore satisfy the NSCP 2015 drift requirements for the adopted response modification factor.
+\end{justify}

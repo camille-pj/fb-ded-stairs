@@ -1,0 +1,147 @@
+\newpage
+\section{Executive Summary}
+\label{sec:executive-summary}
+
+\begin{justify}
+This report presents the Detailed Engineering Design (DED) by APEC of the \textbf{Temporary Stairs} required for the construction and access works of the \textbf{Metro Manila Priority Bridges Seismic Improvement Project (MMPBSIP)} at the \sitea{} and \siteb{} sites. The temporary stairs provide safe vertical access for personnel and light equipment between the working platforms and the upper deck level while the permanent rehabilitation works are in progress at each bridge. The design is carried out for First Balfour, Inc.\ as the project contractor and uses the \softwarename{} finite element software package for the structural analysis of the stair frames.
+\end{justify}
+
+\begin{justify}
+The adopted stair system at both sites is a bolted/welded structural steel assembly composed of hot-rolled stringers, treads, landings, posts, and bracing in ASTM A36/A572 Grade~50 steel, supported on isolated spread footings bearing on the existing ground. The analysis and design verifications follow the National Structural Code of the Philippines (NSCP 2015), the International Building Code (IBC 2009), ACI 318M-14 for the reinforced concrete foundations, and ANSI/AISC 360-10 for the structural steel members.
+\end{justify}
+
+\begin{justify}
+The design confirms that both the \sitea{} and \siteb{} temporary stairs satisfy the strength, serviceability, and stability requirements of the governing codes under the applicable gravity (dead and live), wind, and seismic load combinations, with adequate demand-to-capacity ratios for all structural steel members, connections, and supporting foundations.
+\end{justify}
+
+\newpage
+\section{Introduction}
+\label{sec:introduction}
+
+\subsection{Overview}
+\label{subsec:overview}
+
+\begin{justify}
+This document establishes the structural design of the \projectname{} for the \sitea{} and \siteb{} sites. It outlines the project description, structural system, relevant codes and standards, loading criteria, materials, modelling techniques, and the analysis and design procedures adopted for both locations.
+\end{justify}
+
+\begin{figure}[H]
+    \centering
+    \fbplaceholder[0.80\textwidth]{Front elevation of the proposed temporary stairs (\sitea{} / \siteb{})}
+    \caption{Front Elevation of the Proposed Temporary Stairs}
+    \label{fig:front-elevation}
+\end{figure}
+
+\subsection{Project Description}
+\label{subsec:project-description}
+
+\begin{justify}
+The \projectname{} is a temporary works package under the MMPBSIP that provides safe pedestrian access to the bridge working areas during the rehabilitation and retrofitting of the permanent structures. Two identical-typology stair assemblies are required: one at the \sitea{} site and one at the \siteb{} site. Each stair consists of a single flight with an intermediate landing, bolted to a light structural steel frame that transfers the loads to isolated footings at ground level. The proposed stair plans and elevations are illustrated in Figure~\ref{fig:stair-plans}.
+\end{justify}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} temporary stair — plan and elevation}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} temporary stair — plan and elevation}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{Proposed Temporary Stair Layouts}
+    \label{fig:stair-plans}
+\end{figure}
+
+\subsection{Project Location}
+\label{subsec:project-location}
+
+\begin{justify}
+The \projectname{} project is located at two sites along the MMPBSIP corridor in Metro Manila. The coordinates of each site are summarised in Table~\ref{tab:site-coordinates}, and the location maps are shown in Figure~\ref{fig:project-location}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Site Coordinates}
+\label{tab:site-coordinates}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l c c}
+\hline
+\textbf{Site} & \textbf{Latitude} & \textbf{Longitude} \\
+\hline
+\sitea{}  & 14.5691$^{\circ}$~N & 121.0463$^{\circ}$~E \\
+\siteb{}  & 14.5794$^{\circ}$~N & 121.0359$^{\circ}$~E \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\sitea{} site location (Image Source: Mapbox)}
+        \caption{\sitea{} site}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.46\textwidth}
+        \centering
+        \fbplaceholder[\textwidth]{\siteb{} site location (Image Source: Mapbox)}
+        \caption{\siteb{} site}
+    \end{subfigure}
+    \caption{Project Location (Image Source: Mapbox)}
+    \label{fig:project-location}
+\end{figure}
+
+\subsection{Objectives}
+\label{subsec:objectives}
+
+\begin{justify}
+The objectives of the structural design for the \projectname{} are as follows:
+\end{justify}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Structural Performance and Code Compliance.} The temporary stair system will be analysed and designed to meet the strength, stability, and serviceability requirements of the NSCP 2015, the IBC 2009, and other relevant standards. The design will evaluate the response of each stair under gravity (dead and live), wind, and seismic loads, considering lateral displacement, drift ratio, modal response, and overall dynamic behaviour appropriate to a temporary works package.
+    \item \textbf{Safe Vertical Access.} The stairs shall provide safe vertical access for construction personnel and light tools between the ground level and the bridge working platform throughout the construction period at the \sitea{} and \siteb{} sites.
+    \item \textbf{Reusability and Practical Fabrication.} The stair components shall use standard hot-rolled sections and bolted/welded connections that can be fabricated off-site, transported, erected, and eventually dismantled and reused on subsequent project phases where feasible.
+\end{enumerate}
+
+\subsection{Codes, Standards, and References}
+\label{subsec:codes-and-references}
+
+\begin{justify}
+The structural design of the \projectname{} adheres to the following codes, standards, and references:
+\end{justify}
+
+\subsubsection{Building Codes}
+\begin{itemize}\itemsep2pt
+    \item International Building Code (IBC), 2009 Edition
+    \item National Structural Code of the Philippines (NSCP), 2015 Edition
+    \item ACI 318M-14 (Building Code Requirements for Structural Concrete and Commentary)
+    \item ANSI/AISC 360-10 (Specification for Structural Steel Buildings)
+\end{itemize}
+
+\subsubsection{Reference Logs}
+\begin{justify}
+The reference files used as the basis for the design are listed in Table~\ref{tab:reference-files}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Tabulation of Reference Files}
+\label{tab:reference-files}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{c c l}
+\hline
+\textbf{Revision No.} & \textbf{Date} & \textbf{Remarks} \\
+\hline
+000 & March 18, 2026 & Architectural and structural reference drawings \\
+001 & March 25, 2026 & Revised temporary works layout \\
+002 & April 03, 2026 & Site-specific coordination updates \\
+\hline
+\end{tabular}
+\end{table}

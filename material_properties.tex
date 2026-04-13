@@ -1,0 +1,105 @@
+\newpage
+\section{Material Properties}
+\label{sec:material-properties}
+
+\begin{justify}
+The material strengths adopted for the analysis and design of the \projectname{} members are summarised in the subsections below. All values are consistent with the NSCP 2015 and with the material specifications used in the architectural and structural reference drawings.
+\end{justify}
+
+\subsection{Concrete Properties}
+\label{subsec:concrete-properties}
+
+\begin{justify}
+The concrete strength adopted for the reinforced concrete foundations supporting the temporary stair frames is listed in Table~\ref{tab:concrete-properties}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Tabulation of Concrete Properties}
+\label{tab:concrete-properties}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c c}
+\hline
+\textbf{Member} & \textbf{Nominal Strength (psi)} & \textbf{Nominal Strength (MPa)} \\
+\hline
+Spread Footing (Foundation) & 3000 & 20.68 \\
+Pedestal / Base Block       & 3000 & 20.68 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Reinforcing Steel Properties}
+\label{subsec:rebar-properties}
+
+\begin{justify}
+The material strength of the reinforcing steel used in the reinforced concrete foundations is summarised in Table~\ref{tab:rebar-properties}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Yield Strength of Reinforcing Steel ($f_y$)}
+\label{tab:rebar-properties}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l c c}
+\hline
+\textbf{Bar Diameter} & \textbf{Nominal Strength (psi)} & \textbf{Nominal Strength (MPa)} \\
+\hline
+16~mm and above & 60000 (Grade 60) & 414 \\
+12~mm and below & 40000 (Grade 40) & 276 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Structural Steel Properties}
+\label{subsec:structural-steel-properties}
+
+\begin{justify}
+The structural steel strengths assumed for the analysis and design of the temporary stair frames (stringers, treads, landings, posts, bracings, and connection plates) are listed in Table~\ref{tab:structural-steel-properties}.
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Tabulation of Structural Steel Properties}
+\label{tab:structural-steel-properties}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l l c}
+\hline
+\textbf{Designation} & \textbf{Element} & \textbf{Nominal Strength (MPa)} \\
+\hline
+A325 & Structural Bolts          & 828 \\
+A615 & Anchor Bolt               & 414 \\
+A36  & Electrode Classification  & 414 \\
+A36  & Structural Steel Plates   & 248 \\
+A36  & Base Plate                & 248 \\
+A572 Grade~50 & Hot-Rolled Wide Flange / Channel & 345 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Section Properties}
+\label{subsec:section-properties}
+
+\begin{justify}
+For the reinforced concrete foundation elements analysed elastically at the factored load level, the effective moment of inertia and the cross-sectional area are taken in accordance with Table~\ref{tab:section-properties}, following NSCP 2015 Table~406.6.3.1.1(a).
+\end{justify}
+
+\begin{table}[H]
+\centering
+\caption{Moment of Inertia and Cross-Sectional Area Permitted for Elastic Analysis at Factored Load Level}
+\label{tab:section-properties}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} c c c >{\raggedright\arraybackslash}X}
+\hline
+\textbf{Member Description} & \textbf{Section} & \textbf{Element Type} & \textbf{Moment of Inertia} & \textbf{Reference} \\
+\hline
+Foundation / Pedestal & Rectangular & Solid  & 0.70$I_g$ & Table 406.6.3.1.1(a), NSCP 2015 \\
+Steel Stringer        & W/C section & Beam   & $I_x$ (gross) & AISC 360-10 \\
+Steel Post            & HSS/W section & Column & $I_x$ (gross) & AISC 360-10 \\
+\hline
+\end{tabularx}
+\end{table}
